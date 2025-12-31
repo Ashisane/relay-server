@@ -1,0 +1,31 @@
+[tool.poetry]
+name = "relay-server"
+version = "0.1.0"
+description = "Production-grade relay server for multiplayer football game with host-authoritative architecture"
+authors = ["Developer"]
+readme = "README.md"
+packages = [{include = "relay_server", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pydantic = "^2.5.0"
+pydantic-settings = "^2.1.0"
+msgpack = "^1.0.7"
+aiohttp = "^3.9.0"
+structlog = "^24.1.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-asyncio = "^0.23.0"
+pytest-cov = "^4.1.0"
+
+[tool.poetry.scripts]
+relay-server = "relay_server.main:main"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
